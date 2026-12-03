@@ -1,11 +1,3 @@
-"""Klient BrickLink API (OAuth 1.0) - pobieranie cen z Price Guide.
-
-Wymaga w pliku .env czterech kluczy z https://www.bricklink.com/v2/api/register_consumer.page:
-    BL_CONSUMER_KEY, BL_CONSUMER_SECRET, BL_TOKEN_VALUE, BL_TOKEN_SECRET
-
-Dokumentacja API: https://www.bricklink.com/v3/api.page
-"""
-
 import os
 import time
 from typing import Dict, Optional
@@ -18,7 +10,6 @@ load_dotenv()
 
 BASE_URL = "https://api.bricklink.com/api/store/v1"
 
-# Typy przedmiotow w katalogu BrickLink, z ktorych korzystamy
 SET = "SET"
 ORIGINAL_BOX = "ORIGINAL_BOX"
 INSTRUCTION = "INSTRUCTION"
@@ -39,18 +30,19 @@ class BrickLinkClient:
         if brakujace:
             raise BrickLinkError(f"Brak kluczy w pliku .env: {', '.join(brakujace)}")
 
+        # Logowanie do API BrickLink (OAuth 1.0)
         self.auth = OAuth1(
             klucze["BL_CONSUMER_KEY"],
             klucze["BL_CONSUMER_SECRET"],
             klucze["BL_TOKEN_VALUE"],
             klucze["BL_TOKEN_SECRET"],
         )
-        self.pauza_s = pauza_s  # przerwa miedzy zapytaniami, zeby nie przeciazac API
+        self.pauza_s = pauza_s
         self.waluta = os.getenv("BL_CURRENCY", "PLN")
         self.region = os.getenv("BL_REGION", "europe")
 
     def _get(self, sciezka: str, params: Optional[Dict] = None) -> Optional[Dict]:
-        """Wysyla zapytanie GET; zwraca pole 'data' albo None, gdy przedmiot nie istnieje."""
+        # Przerwa miedzy zapytaniami
         time.sleep(self.pauza_s)
         odp = requests.get(f"{BASE_URL}{sciezka}", params=params, auth=self.auth, timeout=30)
 
@@ -62,19 +54,13 @@ class BrickLinkClient:
         meta = tresc.get("meta", {})
         kod = meta.get("code", odp.status_code)
         if kod == 404:
-            return None  # np. dany zestaw nie ma pudelka w katalogu BrickLink
+            return None
         if kod != 200:
             raise BrickLinkError(f"BrickLink API blad {kod}: {meta.get('message')} - {meta.get('description')}")
         return tresc.get("data")
 
+    # Ceny z Price Guide: 'U' - uzywane, 'sold' - sprzedaz z ostatnich 6 miesiecy
     def price_guide(self, typ: str, numer: str, stan: str = "U", rodzaj: str = "sold") -> Optional[Dict]:
-        """Zwraca podsumowanie Price Guide dla przedmiotu.
-
-        typ:    SET / ORIGINAL_BOX / INSTRUCTION / MINIFIG
-        numer:  numer w katalogu BrickLink, np. '7144-1'
-        stan:   'U' (uzywane) albo 'N' (nowe)
-        rodzaj: 'sold' (sprzedane w ostatnich 6 miesiacach) albo 'stock' (aktualnie na sprzedaz)
-        """
         dane = self._get(
             f"/items/{typ}/{numer}/price",
             params={
@@ -98,7 +84,6 @@ class BrickLinkClient:
 
 
 if __name__ == "__main__":
-    # Szybki test polaczenia: python bricklink_client.py
     klient = BrickLinkClient()
     print("Slave I (7144-1), uzywany, sprzedaz z 6 miesiecy:")
     print(klient.price_guide(SET, "7144-1"))

@@ -1,11 +1,3 @@
-"""Skrypt ETL: wczytuje slownik wad, kary wiekowe i przedmioty z plikow CSV do bazy danych.
-
-Uruchomienie (z aktywnym venv i dzialajaca baza w Dockerze):
-    python data_import.py
-
-Skrypt mozna uruchamiac wielokrotnie: istniejace rekordy sa aktualizowane, a nie dublowane.
-"""
-
 import os
 
 import pandas as pd
@@ -27,8 +19,8 @@ PLIK_KARY_WIEKOWE = "kary_wiekowe.csv"
 PLIK_PRZEDMIOTY = "PoF.csv"
 
 
+# Import slownika wad
 def import_defects(db):
-    """1. Slownik wad (damage_table.csv)."""
     print(f"Importowanie: {PLIK_WADY}")
     df = load_csv_data(PLIK_WADY, "kod_wady")
     nowe, zaktualizowane = 0, 0
@@ -58,8 +50,8 @@ def import_defects(db):
     print(f"  Wady: {nowe} nowych, {zaktualizowane} zaktualizowanych")
 
 
+# Import kar wiekowych (plik opcjonalny)
 def import_age_penalties(db):
-    """2. Kary zalezne od wieku zestawu (kary_wiekowe.csv) - plik opcjonalny."""
     if not os.path.exists(PLIK_KARY_WIEKOWE):
         print(f"Pomijam {PLIK_KARY_WIEKOWE} (brak pliku) - uzywane beda kary domyslne ze slownika wad")
         return
@@ -81,7 +73,6 @@ def import_age_penalties(db):
             print(f"  UWAGA: kod '{kod}' z {PLIK_KARY_WIEKOWE} nie istnieje w slowniku wad - pomijam")
             continue
 
-        # Przy pierwszym wierszu danej wady usuwamy jej stare przedzialy (plik jest zrodlem prawdy)
         if wada.id not in wyczyszczone:
             db.query(AgePenalty).filter(AgePenalty.wada_id == wada.id).delete()
             wyczyszczone.add(wada.id)
@@ -93,8 +84,8 @@ def import_age_penalties(db):
     print(f"  Kary wiekowe: {licznik} przedzialow")
 
 
+# Import przedmiotow i przypisanie im wad
 def import_items(db):
-    """3. Przedmioty (PoF.csv) wraz z powiazaniami do wad."""
     print(f"Importowanie: {PLIK_PRZEDMIOTY}")
     df = load_csv_data(PLIK_PRZEDMIOTY, "kod_przedmiotu")
 
@@ -123,7 +114,6 @@ def import_items(db):
             wycena_algorytmu=clear_amount(row.get(kol_wycena)),
         )
 
-        # Powiazanie z wadami ze slownika
         wady = []
         for kod_wady in split_defect_codes(row.get("kod_wady")):
             wada = db.query(ConditionDefect).filter(ConditionDefect.kod_wady == kod_wady).first()
@@ -134,6 +124,7 @@ def import_items(db):
                 print(f"  UWAGA: {kod}: wada {kod_wady} dotyczy typu {wada.typ_przedmiotu}, a przedmiot to {typ}")
             wady.append(wada)
 
+        # Dodanie nowego przedmiotu albo aktualizacja istniejacego
         przedmiot = db.query(MarketplaceItem).filter(MarketplaceItem.kod_przedmiotu == kod).first()
         if przedmiot is None:
             przedmiot = MarketplaceItem(kod_przedmiotu=kod, **dane)
@@ -151,7 +142,6 @@ def import_items(db):
 
 
 def data_import():
-    # Tworzy brakujace tabele (np. nowe: przedmiot_wady, kary_wiekowe)
     Base.metadata.create_all(bind=engine)
 
     db = SessionLocal()
@@ -160,6 +150,7 @@ def data_import():
         import_defects(db)
         import_age_penalties(db)
         import_items(db)
+        # Zapis wszystkich zmian naraz
         db.commit()
         print("Import zakonczony pomyslnie.")
     except Exception as e:

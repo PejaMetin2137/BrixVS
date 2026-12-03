@@ -44,6 +44,7 @@ class ItemOut(BaseModel):
     wady: List[DefectShort] = []
 
 
+# Dane wejsciowe do wyceny
 class EvaluateRequest(BaseModel):
     cena_bazowa: float = Field(..., gt=0, description="Cena bazowa (V_base) w PLN")
     kody_wad: List[str] = Field(default_factory=list, description="Kody wad ze slownika, np. ['MISSING_BOX']")
@@ -67,6 +68,7 @@ class EvaluateResponse(BaseModel):
     wycena_multiplikatywna: float
 
 
+# Porownanie wyceny recznej z algorytmem
 class ComparisonRow(BaseModel):
     kod_przedmiotu: str
     nazwa: str

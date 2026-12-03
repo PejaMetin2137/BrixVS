@@ -1,28 +1,3 @@
-"""Krok 2 analizy: liczy, o ile brak pudelka i instrukcji obniza wartosc zestawu, w zaleznosci od roku wydania.
-
-Metoda: dla kazdego zestawu z dane/zestawy_sw.csv pobieramy z BrickLink Price Guide
-(stan uzywany, transakcje z ostatnich 6 miesiecy, region Europa) srednie ceny:
-    - zestawu (SET),
-    - oryginalnego pudelka (ORIGINAL_BOX),
-    - instrukcji (INSTRUCTION).
-
-Kara za brak pudelka    = cena pudelka / cena zestawu
-Kara za brak instrukcji = cena instrukcji / cena zestawu
-
-(kupujacy moze dokupic brakujacy element, wiec zestaw bez niego jest wart mniej mniej wiecej o jego cene)
-
-Dla kazdego roku liczona jest mediana (odporna na pojedyncze nietypowe transakcje).
-
-Uruchomienie:
-    python analiza_pudelek.py            # pobiera brakujace ceny i liczy wyniki
-    python analiza_pudelek.py --tylko-analiza   # bez laczenia z API, tylko przeliczenie z zapisanych cen
-
-Pliki wynikowe (folder dane/):
-    ceny_bricklink.csv   - surowe ceny dla kazdego zestawu (dziala jak cache: kolejne uruchomienie dociaga tylko braki)
-    kary_rocznie.csv     - mediana kar dla kazdego roku
-    wykres_kar.png       - wykres do pracy
-"""
-
 import argparse
 import csv
 import os
@@ -61,8 +36,8 @@ def zapisz_csv(sciezka, kolumny, wiersze):
         w.writerows(wiersze)
 
 
+# Pobranie cen zestawu, pudelka i instrukcji z BrickLink
 def pobierz_ceny(klient):
-    """Pobiera ceny dla zestawow, ktorych jeszcze nie ma w ceny_bricklink.csv."""
     from bricklink_client import INSTRUCTION, ORIGINAL_BOX, SET, BrickLinkError
 
     zestawy = wczytaj_csv(PLIK_ZESTAWY)
@@ -99,15 +74,15 @@ def pobierz_ceny(klient):
             "waluta": klient.waluta,
             "data_pobrania": date.today().isoformat(),
         })
-        # Zapis po kazdym zestawie - przerwanie skryptu nie traci danych
+        # Zapis po kazdym zestawie, zeby nie stracic danych
         zapisz_csv(PLIK_CENY, KOLUMNY_CEN, ceny)
         print(f"  [{i}/{len(do_pobrania)}] {numer} {z['nazwa'][:40]}: "
               f"zestaw {pole(SET, 'srednia_cena'):.2f}, pudelko {pole(ORIGINAL_BOX, 'srednia_cena'):.2f}, "
               f"instrukcja {pole(INSTRUCTION, 'srednia_cena'):.2f}")
 
 
+# Kara = cena pudelka (lub instrukcji) / cena zestawu
 def udzial(cena_elementu, transakcje_elementu, cena_zestawu, transakcje_zestawu):
-    """Zwraca udzial ceny elementu w cenie zestawu albo None, gdy danych jest za malo."""
     if float(transakcje_zestawu) < MIN_TRANSAKCJI_ZESTAW or float(cena_zestawu) <= 0:
         return None
     if float(transakcje_elementu) < MIN_TRANSAKCJI_ELEMENT or float(cena_elementu) <= 0:
@@ -115,8 +90,8 @@ def udzial(cena_elementu, transakcje_elementu, cena_zestawu, transakcje_zestawu)
     return float(cena_elementu) / float(cena_zestawu)
 
 
+# Mediana kar dla kazdego roku
 def policz_kary():
-    """Liczy mediane kar dla kazdego roku i zapisuje wyniki."""
     ceny = wczytaj_csv(PLIK_CENY)
     if not ceny:
         raise SystemExit(f"Brak danych w {PLIK_CENY}")

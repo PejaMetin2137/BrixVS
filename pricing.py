@@ -1,40 +1,23 @@
-"""Algorytm wyceny przedmiotow LEGO na podstawie ceny bazowej i wad.
-
-Wzor (metoda addytywna z dolnym limitem):
-
-    V_suggested = V_base * max(1 - suma_kar, MINIMALNY_UDZIAL_WARTOSCI)
-
-gdzie suma_kar to suma kar za wszystkie wady przedmiotu. Kara za wade jest brana
-z tabeli kar wiekowych (jesli wada ma w niej przedzial pasujacy do wieku zestawu),
-a w przeciwnym razie z kary domyslnej ze slownika wad.
-
-Dla porownania liczona jest tez metoda multiplikatywna:
-
-    V_mult = V_base * (1 - k1) * (1 - k2) * ...
-"""
-
 from datetime import date
 from typing import Dict, List, Optional, Sequence, Tuple
 
-# Przedmiot nigdy nie jest wyceniany ponizej 10% ceny bazowej
+# Wycena nie moze spasc ponizej 10% ceny bazowej
 MINIMALNY_UDZIAL_WARTOSCI = 0.10
 
-# Przedzial wieku: (wiek_od, wiek_do, kara) - wiek w latach, granice wlacznie
 Przedzial = Tuple[int, int, float]
 
 
 def wiek_przedmiotu(rok_wydania: Optional[int], rok_biezacy: Optional[int] = None) -> Optional[int]:
-    """Zwraca wiek przedmiotu w latach (lub None, gdy rok wydania jest nieznany)."""
     if rok_wydania is None:
         return None
     rok_biezacy = rok_biezacy or date.today().year
     return max(rok_biezacy - rok_wydania, 0)
 
 
+# Kara z przedzialu wiekowego, a jesli go nie ma - kara domyslna
 def kara_dla_wady(
     kara_domyslna: float, przedzialy: Sequence[Przedzial], wiek: Optional[int]
 ) -> Tuple[float, str]:
-    """Zwraca kare za wade oraz jej zrodlo ('wiek X-Y lat' albo 'domyslna')."""
     if wiek is not None:
         for wiek_od, wiek_do, kara in przedzialy:
             if wiek_od <= wiek <= wiek_do:
@@ -42,6 +25,7 @@ def kara_dla_wady(
     return kara_domyslna, "domyslna"
 
 
+# Wycena: cena_bazowa * (1 - suma kar)
 def oblicz_wycene(
     cena_bazowa: float,
     wady: List[Dict],
@@ -49,10 +33,6 @@ def oblicz_wycene(
     rok_biezacy: Optional[int] = None,
     minimalny_udzial: float = MINIMALNY_UDZIAL_WARTOSCI,
 ) -> Dict:
-    """Liczy sugerowana wycene.
-
-    wady: lista slownikow {"kod_wady": str, "kara_domyslna": float, "przedzialy": [(od, do, kara), ...]}
-    """
     wiek = wiek_przedmiotu(rok_wydania, rok_biezacy)
 
     szczegoly = []
@@ -64,6 +44,7 @@ def oblicz_wycene(
         suma_kar += kara
         mnoznik *= 1 - kara
 
+    # Ograniczenie, zeby wycena nie byla ujemna
     udzial = 1 - suma_kar
     limit_zastosowany = udzial < minimalny_udzial
     if limit_zastosowany:
@@ -81,12 +62,9 @@ def oblicz_wycene(
     }
 
 
+# Pobranie wad z bazy i wycena
 def wycen_z_bazy(db, cena_bazowa: float, kody_wad: List[str], rok_wydania: Optional[int] = None) -> Dict:
-    """Pobiera wady ze slownika w bazie i liczy wycene.
-
-    Rzuca ValueError z lista kodow, ktorych nie ma w slowniku wad.
-    """
-    from models import ConditionDefect  # import lokalny, zeby logike wyceny dalo sie testowac bez bazy
+    from models import ConditionDefect
 
     kody = [k.strip().upper() for k in kody_wad if k and k.strip()]
     rekordy = db.query(ConditionDefect).filter(ConditionDefect.kod_wady.in_(kody)).all() if kody else []
@@ -102,6 +80,6 @@ def wycen_z_bazy(db, cena_bazowa: float, kody_wad: List[str], rok_wydania: Optio
             "kara_domyslna": znalezione[kod].kara_procentowa,
             "przedzialy": [(p.wiek_od, p.wiek_do, p.kara) for p in znalezione[kod].kary_wiekowe],
         }
-        for kod in dict.fromkeys(kody)  # bez duplikatow, z zachowaniem kolejnosci
+        for kod in dict.fromkeys(kody)
     ]
     return oblicz_wycene(cena_bazowa, wady, rok_wydania)

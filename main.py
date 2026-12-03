@@ -8,7 +8,7 @@ import schemas
 from database import Base, engine, get_db
 from pricing import wycen_z_bazy
 
-# Tworzenie brakujacych tabel w bazie danych na podstawie modeli
+# Tworzenie tabel w bazie danych na podstawie modeli
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
@@ -25,13 +25,11 @@ def read_root():
 
 @app.get("/defects", response_model=List[schemas.DefectOut])
 def list_defects(db: Session = Depends(get_db)):
-    """Slownik wad wraz z karami zaleznymi od wieku."""
     return db.query(models.ConditionDefect).order_by(models.ConditionDefect.typ_przedmiotu).all()
 
 
 @app.get("/items", response_model=List[schemas.ItemOut])
 def list_items(db: Session = Depends(get_db)):
-    """Wszystkie przedmioty z bazy wraz z ich wadami."""
     return db.query(models.MarketplaceItem).all()
 
 
@@ -43,18 +41,18 @@ def get_item(kod_przedmiotu: str, db: Session = Depends(get_db)):
     return item
 
 
+# Wycena przedmiotu
 @app.post("/evaluate", response_model=schemas.EvaluateResponse)
 def evaluate(request: schemas.EvaluateRequest, db: Session = Depends(get_db)):
-    """Wycena przedmiotu na podstawie ceny bazowej, listy wad i roku wydania."""
     try:
         return wycen_z_bazy(db, request.cena_bazowa, request.kody_wad, request.rok_wydania)
     except ValueError as e:
         raise HTTPException(status_code=422, detail=str(e))
 
 
+# Porownanie wyceny recznej z wycena algorytmu
 @app.get("/evaluate/compare", response_model=List[schemas.ComparisonRow])
 def compare_with_manual(db: Session = Depends(get_db)):
-    """Porownanie wyceny recznej (z PoF.csv) z wycena algorytmu dla wszystkich przedmiotow."""
     wynik = []
     for item in db.query(models.MarketplaceItem).all():
         algorytm = wycen_z_bazy(db, item.cena_bazowa, [w.kod_wady for w in item.wady], item.rok_wydania)
