@@ -14,7 +14,7 @@ Base.metadata.create_all(bind=engine)
 app = FastAPI(
     title="LEGO Star Wars Pricing API",
     description="API do wyceny przedmiotow LEGO Star Wars na podstawie ich stanu i ewentualnych wad.",
-    version="1.1.0",
+    version="1.2.0",
 )
 
 
@@ -45,7 +45,15 @@ def get_item(kod_przedmiotu: str, db: Session = Depends(get_db)):
 @app.post("/evaluate", response_model=schemas.EvaluateResponse)
 def evaluate(request: schemas.EvaluateRequest, db: Session = Depends(get_db)):
     try:
-        return wycen_z_bazy(db, request.cena_bazowa, request.kody_wad, request.rok_wydania)
+        return wycen_z_bazy(
+            db,
+            request.cena_bazowa,
+            request.kody_wad,
+            request.rok_wydania,
+            ceny_brakow=request.ceny_brakow,
+            ceny_minifigurek=request.ceny_minifigurek,
+            korekta_bazowa=request.korekta_bazowa,
+        )
     except ValueError as e:
         raise HTTPException(status_code=422, detail=str(e))
 
@@ -55,7 +63,9 @@ def evaluate(request: schemas.EvaluateRequest, db: Session = Depends(get_db)):
 def compare_with_manual(db: Session = Depends(get_db)):
     wynik = []
     for item in db.query(models.MarketplaceItem).all():
-        algorytm = wycen_z_bazy(db, item.cena_bazowa, [w.kod_wady for w in item.wady], item.rok_wydania)
+        algorytm = wycen_z_bazy(
+            db, item.cena_bazowa, [w.kod_wady for w in item.wady], item.rok_wydania, korekta_bazowa=1.0
+        )
         wynik.append(
             schemas.ComparisonRow(
                 kod_przedmiotu=item.kod_przedmiotu,

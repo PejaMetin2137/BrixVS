@@ -1,6 +1,6 @@
 import os
 import time
-from typing import Dict, Optional
+from typing import Dict, List, Optional
 
 import requests
 from dotenv import load_dotenv
@@ -82,8 +82,30 @@ class BrickLinkClient:
             "waluta": dane.get("currency_code", self.waluta),
         }
 
+    # Pojedyncze transakcje i mediana po odrzuceniu wartosci odstajacych
+    def ceny_transakcji(self, typ: str, numer: str, stan: str = "U") -> List[float]:
+        dane = self._get(
+            f"/items/{typ}/{numer}/price",
+            params={
+                "guide_type": "sold",
+                "new_or_used": stan,
+                "currency_code": self.waluta,
+                "region": self.region,
+            },
+        )
+        if not dane:
+            return []
+        return [float(t["unit_price"]) for t in dane.get("price_detail", []) if t.get("unit_price")]
+
+    def mediana(self, typ: str, numer: str, stan: str = "U", min_transakcji: int = 1) -> Dict:
+        from pricing import mediana_odporna
+
+        ceny = self.ceny_transakcji(typ, numer, stan)
+        return {"mediana": mediana_odporna(ceny, min_transakcji), "liczba_transakcji": len(ceny), "waluta": self.waluta}
+
 
 if __name__ == "__main__":
     klient = BrickLinkClient()
     print("Slave I (7144-1), uzywany, sprzedaz z 6 miesiecy:")
     print(klient.price_guide(SET, "7144-1"))
+    print("Mediana z pojedynczych transakcji:", klient.mediana(SET, "7144-1"))

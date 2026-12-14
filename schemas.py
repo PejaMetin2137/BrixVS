@@ -1,4 +1,4 @@
-from typing import List, Optional
+from typing import Dict, List, Optional
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -46,9 +46,12 @@ class ItemOut(BaseModel):
 
 # Dane wejsciowe do wyceny
 class EvaluateRequest(BaseModel):
-    cena_bazowa: float = Field(..., gt=0, description="Cena bazowa (V_base) w PLN")
-    kody_wad: List[str] = Field(default_factory=list, description="Kody wad ze slownika, np. ['MISSING_BOX']")
-    rok_wydania: Optional[int] = Field(None, ge=1999, le=2100, description="Rok wydania zestawu")
+    cena_bazowa: float = Field(..., gt=0, description="Mediana cen uzywanych z BrickLink w PLN")
+    kody_wad: List[str] = Field(default_factory=list, description="Kody ze slownika, np. ['TORSO_CRACK', 'MISSING_BOX']")
+    rok_wydania: Optional[int] = Field(None, ge=1975, le=2100, description="Rok wydania przedmiotu")
+    ceny_brakow: Dict[str, float] = Field(default_factory=dict, description="Ceny rynkowe brakujacych czesci, np. {'MISSING_BOX': 45.0}")
+    ceny_minifigurek: List[float] = Field(default_factory=list, description="Ceny minifigurek obecnych w zestawie (W_min)")
+    korekta_bazowa: Optional[float] = Field(None, gt=0, description="Wspolczynnik korekty bazowej; domyslnie z .env")
 
 
 class DefectApplied(BaseModel):
@@ -57,15 +60,27 @@ class DefectApplied(BaseModel):
     zrodlo_kary: str
 
 
+class MissingApplied(BaseModel):
+    nazwa: str
+    cena: Optional[float] = None
+    udzial: float
+    zrodlo: str
+
+
 class EvaluateResponse(BaseModel):
     cena_bazowa: float
+    korekta_bazowa: float
+    cena_referencyjna: float
     rok_wydania: Optional[int] = None
     wiek_lat: Optional[int] = None
     wady: List[DefectApplied]
-    suma_kar: float
-    limit_zastosowany: bool
+    braki: List[MissingApplied]
+    iloczyn_wad: float
+    udzial_brakow: float
+    w_min: float
+    zrodlo_w_min: str
+    dolna_granica_zastosowana: bool
     wycena_algorytmu: float
-    wycena_multiplikatywna: float
 
 
 # Porownanie wyceny recznej z algorytmem

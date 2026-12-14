@@ -11,10 +11,11 @@ Aplikacja webowa służąca do automatycznej wyceny wartości używanych i nowyc
 | `models.py` | Tabele SQLAlchemy: `ConditionDefect` (słownik wad), `AgePenalty` (kary zależne od wieku), `MarketplaceItem` (przedmioty) i tabela łącząca `przedmiot_wady` (wiele wad na przedmiot). |
 | `schemas.py` | Schematy Pydantic (dane wejściowe i wyjściowe API). |
 | `main.py` | Serwer API (FastAPI): `/items`, `/defects`, `/evaluate`, `/evaluate/compare`. |
-| `pricing.py` | Algorytm wyceny: `V = V_base × max(1 − Σ kar, 10%)`, kary zależne od wieku zestawu. |
+| `pricing.py` | Model wyceny (wzór 2.1 w pracy): `W = max(P_ref · Π(1 − k_i) · (1 − b), W_min)`; `P_ref` = mediana BrickLink × korekta bazowa, `k_i` – wady fizyczne, `b` – udział braków (pudełko, instrukcja, minifigurki), `W_min` – minifigurki obecne w zestawie. |
+| `test_pricing.py` | Testy jednostkowe modelu wyceny (`python -m pytest -q`). |
 | `csv_utils.py` | Czyszczenie danych z CSV (kwoty, procenty, kody wad). |
 | `data_import.py` | Skrypt ETL: import `damage_table.csv`, `kary_wiekowe.csv` i `PoF.csv` do bazy (aktualizuje istniejące rekordy). |
-| `bricklink_client.py` | Klient BrickLink API (OAuth 1.0) – ceny z Price Guide. |
+| `bricklink_client.py` | Klient BrickLink API (OAuth 1.0) – ceny z Price Guide, mediana z pojedynczych transakcji po odrzuceniu wartości odstających (reguła Tukeya). |
 | `pobierz_liste_zestawow.py` | Analiza, krok 1: lista zestawów Star Wars 1999–2026 z Rebrickable i losowa próba z każdego roku. |
 | `analiza_pudelek.py` | Analiza, krok 2: udział ceny pudełka i instrukcji w cenie zestawu (BrickLink), mediana per rok, wykres. |
 
@@ -42,6 +43,11 @@ python data_import.py
 uvicorn main:app --reload
 ```
 Dokumentacja API: http://127.0.0.1:8000/docs
+
+## Testy
+```bash
+python -m pytest -q
+```
 
 ## Analiza wpływu braku pudełka i instrukcji na cenę
 ```bash
