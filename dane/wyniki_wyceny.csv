@@ -35,7 +35,7 @@ wiersz_arkusza;numer_bl;nazwa;typ;zbior;cena_sprzedazy;mediana_bl;liczba_transak
 35;7957-1;Sith Nightspeeder;SET;testowy_z_wadami;143.31;173.34;8;sprzedaz_europa;2011;BOX_DAMAGED;sw0316 Savage Opress / sw0317 Anakin Skywalker - Large Eyes,;2;173.34;140.28;0.2095;0.0211;60.89;0.5751;0.92;0.3827;27.57;nie
 36;sw0175;Princess Leia;MINIFIG;testowy_bez_wad;51.26;38.3;27;sprzedaz_europa;2007;;;0;38.3;33.87;0.2529;0.3393;35.5;0.3075;1.0;0.0;3.39;nie
 37;7675-1;AT-TE Walker;SET;testowy_z_wadami;845.72;863.79;5;sprzedaz_europa;2008;BOX_WORN;;1;863.79;1193.9;0.0214;0.4117;776.78;0.0815;0.97;0.0;458.88;nie
-38;sw0585;Stormtrooper;MINIFIG;testowy_bez_wad;2.2;20.65;297;sprzedaz_europa;2014;;;0;20.65;18.27;8.3882;7.3045;19.15;7.7045;1.0;0.0;1.83;nie
+38;sw0585;Stormtrooper;MINIFIG;testowy_bez_wad;9.1;20.65;297;sprzedaz_europa;2014;;;0;20.65;18.27;1.2697;1.0077;19.15;1.1044;1.0;0.0;1.83;nie
 39;sw0494;Mandalorian Super Commando;MINIFIG;testowy_z_wadami;28.73;44.82;60;sprzedaz_europa;2013;WORN_PRINT;;1;44.82;33.69;0.5601;0.1726;35.32;0.2294;0.85;0.0;3.96;nie
 40;sw0161a;C-3PO;MINIFIG;testowy_bez_wad;8.18;12.53;184;sprzedaz_europa;2005;;;0;12.53;11.08;0.5314;0.3545;11.61;0.4193;1.0;0.0;1.11;nie
 41;sw0515;General Grievous;MINIFIG;testowy_z_wadami;92.36;123.18;191;sprzedaz_europa;2014;WORN_PRINT;;1;123.18;92.6;0.3337;0.0026;97.07;0.051;0.85;0.0;10.89;nie
