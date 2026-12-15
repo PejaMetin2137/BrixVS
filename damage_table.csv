@@ -16,3 +16,10 @@ MISSING_PARTS3;Braki miedzy 20%, a 30%;SET;0.25;Zestaw niekompletny, ktoremu bra
 MISSING_PARTS4;Braki wiecej niż 30% elementow;SET;0.30;Zestaw niekompletny, ktoremu brakuje elementow latwych do dokupienia (brak < 30%)
 INCOMPLETE;Zestaw niekompletny;SET;0.4;Zestaw niekompletny, ktoremu brakuje elementow latwych do dokupienia (brak > 30%)
 DAMAGED_PARTS;Elementy wykazuja mocne slady uzywania;SET;0.25;Zestaw, w ktorym elementy maja mocne slady uzytkowania (pekniecia elementow, pogryzienia elementow)
+BOX_WORN;Lekko zuzyte pudelko;SET;0.03;Pudelko z drobnymi przetarciami i zagnieceniami rogow, bez rozdarc
+BOX_DAMAGED;Uszkodzone pudelko;SET;0.08;Pudelko podarte, z oderwanymi lub naderwanymi klapkami, wgniecione
+MANUAL_WORN;Zuzyta instrukcja;SET;0.02;Instrukcja pognieciona, zagieta lub z przetarciami, ale kompletna
+PARTS_SCRATCHED;Porysowane elementy zestawu;SET;0.05;Elementy z rysami lub przetartymi nadrukami, takze uszkodzona figurka w zestawie
+WORN_PRINT;Przetarty nadruk figurki;MINIFIG;0.15;Przetarcia, zarysowania lub odpryski farby na nadruku, uszkodzony helm
+STAINS;Przebarwienia figurki;MINIFIG;0.10;Przebarwienia i zabrudzenia elementow figurki, ktorych nie da sie zmyc
+MISSING_ACCESSORY;Brak akcesorium;ALL;0.10;Brak akcesorium (np. bron, plecak, peleryna). Wyceniane cena rynkowa z BrickLink, bez ceny kara domyslna
