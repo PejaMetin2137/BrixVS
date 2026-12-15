@@ -12,11 +12,16 @@ PREFIKSY_BRAKOW = ("MISSING_", "INCOMPLETE")
 Przedzial = Tuple[int, int, float]
 
 
-def korekta_bazowa_z_env() -> float:
-    try:
-        return float(os.getenv("KOREKTA_BAZOWA", "1.0"))
-    except ValueError:
-        return 1.0
+def korekta_bazowa_z_env(typ_przedmiotu: Optional[str] = None) -> float:
+    nazwy = [f"KOREKTA_BAZOWA_{typ_przedmiotu.upper()}"] if typ_przedmiotu else []
+    for nazwa in nazwy + ["KOREKTA_BAZOWA"]:
+        try:
+            wartosc = os.getenv(nazwa)
+            if wartosc:
+                return float(wartosc)
+        except ValueError:
+            pass
+    return 1.0
 
 
 def czy_brak(kod_wady: str) -> bool:
@@ -52,7 +57,7 @@ def mediana_odporna(ceny: Iterable[float], min_obserwacji: int = 1) -> Optional[
     return statistics.median(dane)
 
 
-# Kalibracja: mediana stosunku ceny sprzedazy do mediany BrickLink
+# Kalibracja: mediana stosunku ceny sprzedazy do mediany BrickLink (osobno SET i MINIFIG w .env)
 def wyznacz_korekte_bazowa(pary: Iterable[Tuple[float, float]]) -> Optional[float]:
     ilorazy = [sprzedaz / mediana for sprzedaz, mediana in pary if sprzedaz and mediana]
     return statistics.median(ilorazy) if ilorazy else None
@@ -66,9 +71,10 @@ def oblicz_wycene(
     korekta_bazowa: Optional[float] = None,
     rok_wydania: Optional[int] = None,
     rok_biezacy: Optional[int] = None,
+    typ_przedmiotu: Optional[str] = None,
 ) -> Dict:
     braki = braki or []
-    korekta = korekta_bazowa if korekta_bazowa is not None else korekta_bazowa_z_env()
+    korekta = korekta_bazowa if korekta_bazowa is not None else korekta_bazowa_z_env(typ_przedmiotu)
     wiek = wiek_przedmiotu(rok_wydania, rok_biezacy)
     p_ref = cena_bazowa * korekta
 
@@ -134,6 +140,7 @@ def wycen_z_bazy(
     ceny_brakow: Optional[Dict[str, float]] = None,
     ceny_minifigurek: Optional[List[float]] = None,
     korekta_bazowa: Optional[float] = None,
+    typ_przedmiotu: Optional[str] = None,
 ) -> Dict:
     from models import ConditionDefect
 
@@ -161,5 +168,5 @@ def wycen_z_bazy(
             wady.append(wpis)
 
     return oblicz_wycene(
-        cena_bazowa, wady, braki, ceny_minifigurek, korekta_bazowa, rok_wydania
+        cena_bazowa, wady, braki, ceny_minifigurek, korekta_bazowa, rok_wydania, typ_przedmiotu=typ_przedmiotu
     )

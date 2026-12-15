@@ -1,4 +1,4 @@
-from typing import Dict, List, Optional
+from typing import Dict, List, Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -52,6 +52,7 @@ class EvaluateRequest(BaseModel):
     ceny_brakow: Dict[str, float] = Field(default_factory=dict, description="Ceny rynkowe brakujacych czesci, np. {'MISSING_BOX': 45.0}")
     ceny_minifigurek: List[float] = Field(default_factory=list, description="Ceny minifigurek obecnych w zestawie (W_min)")
     korekta_bazowa: Optional[float] = Field(None, gt=0, description="Wspolczynnik korekty bazowej; domyslnie z .env")
+    typ_przedmiotu: Optional[Literal["SET", "MINIFIG"]] = Field(None, description="Typ przedmiotu - wybiera korekte bazowa z .env")
 
 
 class DefectApplied(BaseModel):

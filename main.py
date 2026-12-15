@@ -53,6 +53,7 @@ def evaluate(request: schemas.EvaluateRequest, db: Session = Depends(get_db)):
             ceny_brakow=request.ceny_brakow,
             ceny_minifigurek=request.ceny_minifigurek,
             korekta_bazowa=request.korekta_bazowa,
+            typ_przedmiotu=request.typ_przedmiotu,
         )
     except ValueError as e:
         raise HTTPException(status_code=422, detail=str(e))

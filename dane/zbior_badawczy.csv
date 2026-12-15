@@ -9,7 +9,7 @@ wiersz_arkusza;lp;data_sprzedazy;typ;numer_bl;nazwa;cena_sprzedazy_pln;zbior;kan
 9;8;2026-08-04;SET;8014-1;Clone Walker Battle Pack;183.70;testowy_z_wadami;Vinted;BOX_DAMAGED, MISSING_ACCESSORY;
 10;9;2026-08-03;SET;8085-1;Freeco Speeder;86.77;testowy_z_wadami;OLX;BOX_DAMAGED;ALL
 11;10;2026-07-24;SET;8096-1;Emperor Palpatine's Shuttle;183.35;testowy_z_wadami;Vinted;BOX_WORN, YELLOWED_PARTS_SETS;ALL
-12;11;2026-07-24;SET;4504-1;Millennium Falcon;457.29;testowy_z_wadami;Vinted;MISSING_BOX;ALL_EXCEPT:Han Solo|Stormtrooper
+12;11;2026-07-24;SET;4504-1;Millennium Falcon;457.29;testowy_z_wadami;Vinted;MISSING_BOX;ALL_EXCEPT:Han Solo|Snowtrooper
 13;12;2026-07-21;SET;7931-1;T-6 Jedi Shuttle;182.91;testowy_z_wadami;Vinted;YELLOWED_PARTS_SETS, BOX_WORN;ALL
 14;13;2026-07-21;SET;8018-1;Armored Assault Tank;355.70;testowy_z_wadami;Vinted;BOX_DAMAGED, YELLOWED_PARTS_SETS;
 15;14;2026-07-17;SET;7749-1;Echo Base;98.43;testowy_z_wadami;Vinted;BOX_DAMAGED;ALL_EXCEPT:Snowtrooper

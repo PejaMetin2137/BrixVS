@@ -52,3 +52,12 @@ def test_mediana_odporna_odrzuca_odstajace():
 
 def test_korekta_bazowa():
     assert wyznacz_korekte_bazowa([(120, 100), (90, 100), (110, 100)]) == pytest.approx(1.1)
+
+
+def test_korekta_osobno_dla_typu(monkeypatch):
+    monkeypatch.setenv("KOREKTA_BAZOWA", "1.0")
+    monkeypatch.setenv("KOREKTA_BAZOWA_SET", "1.4")
+    monkeypatch.setenv("KOREKTA_BAZOWA_MINIFIG", "0.9")
+    assert oblicz_wycene(100.0, [], typ_przedmiotu="SET")["cena_referencyjna"] == 140.0
+    assert oblicz_wycene(100.0, [], typ_przedmiotu="MINIFIG")["cena_referencyjna"] == 90.0
+    assert oblicz_wycene(100.0, [])["cena_referencyjna"] == 100.0

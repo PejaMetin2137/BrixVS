@@ -1,0 +1,89 @@
+wiersz_arkusza;numer_bl;nazwa;typ;zbior;cena_sprzedazy;mediana_bl;liczba_transakcji;zrodlo_ceny;rok_wydania;kody_wad;brakujace_minifigurki;liczba_wad_i_brakow;wycena_a;wycena_b;ape_a;ape_b;wycena_b_wspolna;ape_b_wspolna;iloczyn_wad;udzial_brakow;w_min;dolna_granica
+2;sw0907;Luke Skywalker;MINIFIG;testowy_z_wadami;19.71;27.83;30;sprzedaz_europa;2018;STAINS, MISSING_ACCESSORY;;2;27.83;19.94;0.4121;0.0117;20.9;0.0604;0.9;0.1;2.46;nie
+3;sw0202;Commander Fox;MINIFIG;testowy_z_wadami;432.26;;0;brak;;WORN_PRINT;;1;;;;;;;;;;
+4;7869-1;Battle for Geonosis;SET;testowy_z_wadami;150.96;619.3;8;sprzedaz_swiat;2011;MANUAL_WORN, MISSING_BOX;sw0310 Luminara Unduli - Black Headge / sw0314 Clone Trooper Captain Rex, 501;3;619.3;485.9;3.1024;2.2187;183.76;0.2173;0.98;0.4381;30.69;nie
+5;7669-1;Anakin's Jedi Starfighter;SET;testowy_z_wadami;120.78;95.29;14;sprzedaz_europa;2008;MISSING_BOX;sw0183 Anakin Skywalker - Large Eyes,;2;95.29;67.4;0.2111;0.442;19.96;0.8347;1.0;0.5036;8.74;nie
+6;7657-1;AT-ST;SET;testowy_z_wadami;121.84;95.48;12;sprzedaz_europa;2007;BOX_DAMAGED, PARTS_SCRATCHED;;2;95.48;118.91;0.2163;0.024;77.37;0.365;0.874;0.0;18.02;nie
+7;7930-1;Bounty Hunter Assault Gunship;SET;testowy_z_wadami;254.98;449.01;15;sprzedaz_swiat;2011;BOX_DAMAGED;sw0305 Sugi / sw0306 Aurra Sing - Large Eyes / sw0307 Embo;2;449.01;367.56;0.761;0.4415;161.92;0.365;0.92;0.3755;5.68;nie
+8;7256-1;Jedi Starfighter and Vulture Droid;SET;testowy_z_wadami;153.08;156.76;8;sprzedaz_europa;2005;PARTS_SCRATCHED, MISSING_BOX;sw0120 Anakin Skywalker - Black Right;3;156.76;148.11;0.024;0.0325;73.97;0.5168;0.95;0.302;22.34;nie
+9;8014-1;Clone Walker Battle Pack;SET;testowy_z_wadami;183.7;153.67;23;sprzedaz_europa;2009;BOX_DAMAGED, MISSING_ACCESSORY;;2;153.67;181.3;0.1635;0.0131;130.64;0.2888;0.92;0.1;130.64;nie
+10;8085-1;Freeco Speeder;SET;testowy_z_wadami;86.77;93.02;9;sprzedaz_europa;2010;BOX_DAMAGED;sw0263 Anakin Skywalker (Parka) / sw0264 Thi-Sen (Talz Chieftain);2;93.02;87.58;0.072;0.0093;44.97;0.4817;0.92;0.2818;13.25;nie
+11;8096-1;Emperor Palpatine's Shuttle;SET;testowy_z_wadami;183.35;262.4;12;sprzedaz_europa;2010;BOX_WORN, YELLOWED_PARTS_SETS;sw0210 Emperor Palpatine - Light Blui / sw0281 Clone Trooper V-wing Pilot (Ph / sw0282 2-1B Medical Droid - Pearl Dar / sw0283 Anakin Skywalker - Battle Dama;3;262.4;143.6;0.4311;0.2168;54.91;0.7005;0.679;0.4343;37.39;nie
+12;4504-1;Millennium Falcon;SET;testowy_z_wadami;457.29;885.89;20;oferty;2004;MISSING_BOX;sw0010 C-3PO - Pearl Light Gold / sw0113 Princess Leia - Hoth Outfit, T / sw0011a Chewbacca - Reddish Brown;2;885.89;908.22;0.9373;0.9861;566.43;0.2387;1.0;0.2805;45.45;nie
+13;7931-1;T-6 Jedi Shuttle;SET;testowy_z_wadami;182.91;393.24;12;sprzedaz_swiat;2011;YELLOWED_PARTS_SETS, BOX_WORN;sw0183 Anakin Skywalker - Large Eyes, / sw0197 Obi-Wan Kenobi - Clone Wars, L / sw0308 Saesee Tiin - Dark Brown Robe, / sw0309 Shaak Ti;3;393.24;211.89;1.1499;0.1584;78.96;0.5683;0.679;0.4431;56.03;nie
+14;8018-1;Armored Assault Tank;SET;testowy_z_wadami;355.7;295.05;14;sprzedaz_europa;2009;BOX_DAMAGED, YELLOWED_PARTS_SETS;;2;295.05;270.75;0.1705;0.2388;176.16;0.5048;0.644;0.0;117.14;nie
+15;7749-1;Echo Base;SET;testowy_z_wadami;98.43;110.21;8;sprzedaz_europa;2009;BOX_DAMAGED;sw0252 Hoth Rebel - Light Nougat Head / sw0253 Han Solo - Light Nougat, Parka;2;110.21;105.2;0.1197;0.0688;54.72;0.4441;0.92;0.2719;20.56;nie
+16;8018-1;Armored Assault Tank;SET;testowy_z_wadami;132.0;295.05;14;sprzedaz_europa;2009;MISSING_BOX, MISSING_MANUAL;sw0219 Yoda - Clone Wars, Light Bluis;3;295.05;288.49;1.2352;1.1855;174.65;0.3231;1.0;0.3138;97.65;nie
+17;8018-1;Armored Assault Tank;SET;testowy_z_wadami;307.65;295.05;14;sprzedaz_europa;2009;BOX_DAMAGED, PARTS_SCRATCHED;;2;295.05;367.44;0.041;0.1943;239.07;0.2229;0.874;0.0;117.14;nie
+18;7670-1;Hailfire Droid & Spider Droid;SET;testowy_z_wadami;172.61;168.76;6;sprzedaz_europa;2008;MANUAL_WORN;;1;168.76;235.66;0.0223;0.3653;153.32;0.1118;0.98;0.0;79.37;nie
+19;7670-1;Hailfire Droid & Spider Droid;SET;testowy_z_wadami;203.06;168.76;6;sprzedaz_europa;2008;BOX_DAMAGED;;1;168.76;221.23;0.1689;0.0895;143.94;0.2911;0.92;0.0;79.37;nie
+20;8129-1;AT-AT Walker;SET;testowy_z_wadami;435.82;443.0;7;sprzedaz_swiat;2010;BOX_WORN;sw0115 Snowtrooper, Light Bluish Gray / sw0161a C-3PO - Pearl Gold with Pearl  / sw0262 AT-AT Driver - Red Imperial Lo / sw0290 Han Solo, Reddish Brown Legs w / sw0289 General Maximillian Veers - Ch / sw0291 Hoth Rebel Trooper (Black Chin / sw0295 Luke Skywalker - Pilot Suit, D;2;443.0;485.92;0.0165;0.115;272.0;0.3759;0.97;0.2064;63.12;nie
+21;sw0380;Clone Commander Gree;MINIFIG;testowy_z_wadami;35.9;41.87;198;sprzedaz_europa;2012;WORN_PRINT;;1;41.87;31.47;0.1662;0.1234;32.99;0.0811;0.85;0.0;3.7;nie
+22;7656-1;General Grievous Starfighter;SET;testowy_z_wadami;92.36;153.01;11;sprzedaz_europa;2007;BOX_DAMAGED, MANUAL_WORN, PARTS_SCRATCHED;sw0134a General Grievous - Straight Le;4;153.01;142.74;0.6567;0.5455;77.49;0.161;0.8565;0.2357;21.8;nie
+23;7959-1;Geonosian Starfighter;SET;testowy_z_wadami;92.27;233.77;9;sprzedaz_europa;2011;BOX_DAMAGED, MISSING_MANUAL;sw0319 Ki-Adi-Mundi - Plain Legs / sw0320 Geonosian - Dark Tan / sw0341 Clone Trooper Commander Cody, ;3;233.77;171.45;1.5335;0.8581;64.38;0.3023;0.92;0.4405;33.31;nie
+24;8039-1;Venator-Class Republic Attack Cruiser;SET;testowy_z_wadami;1347.72;844.58;8;sprzedaz_europa;2009;BOX_WORN;;1;844.58;1167.35;0.3733;0.1338;759.51;0.4364;0.97;0.0;204.57;nie
+25;7675-1;AT-TE Walker;SET;testowy_z_wadami;1140.39;863.79;5;sprzedaz_europa;2008;BOX_WORN;sw0193 Rotta;2;863.79;1108.52;0.2425;0.0279;691.4;0.3937;0.97;0.0715;370.86;nie
+26;sw0546;TC-4 Protocol Droid;MINIFIG;testowy_bez_wad;59.18;72.65;12;sprzedaz_europa;2014;;;0;72.65;64.26;0.2277;0.0858;67.36;0.1382;1.0;0.0;6.43;nie
+27;sw0539;Han Solo;MINIFIG;testowy_bez_wad;11.84;14.11;125;sprzedaz_europa;2014;;;0;14.11;12.48;0.1914;0.0541;13.08;0.1047;1.0;0.0;1.25;nie
+28;sw0302;Gungan Soldier;MINIFIG;testowy_bez_wad;12.32;18.14;262;sprzedaz_europa;2011;;;0;18.14;16.05;0.4728;0.3028;16.82;0.3653;1.0;0.0;1.6;nie
+29;sw1249;Darth Vader;MINIFIG;testowy_bez_wad;25.7;25.01;50;sprzedaz_europa;2023;;;0;25.01;22.12;0.0269;0.1393;23.19;0.0977;1.0;0.0;2.21;nie
+30;sw0316;Savage Opress;MINIFIG;testowy_bez_wad;60.41;75.54;136;sprzedaz_europa;2011;;;0;75.54;66.81;0.2504;0.1059;70.03;0.1592;1.0;0.0;6.68;nie
+31;sw0247;Admiral Ackbar;MINIFIG;testowy_bez_wad;35.2;35.18;139;sprzedaz_europa;2009;;;0;35.18;31.11;0.0007;0.1162;32.61;0.0736;1.0;0.0;3.11;nie
+32;sw0233;Clone Jet Trooper;MINIFIG;testowy_bez_wad;35.11;36.65;55;sprzedaz_europa;2009;;;0;36.65;32.41;0.0439;0.0769;33.98;0.0322;1.0;0.0;3.24;nie
+33;sw0221;Clone Gunner;MINIFIG;testowy_bez_wad;30.18;24.44;215;sprzedaz_europa;2009;;;0;24.44;21.62;0.1901;0.2836;22.66;0.2492;1.0;0.0;2.16;nie
+34;7259-1;ARC-170 Fighter;SET;testowy_z_wadami;304.96;387.61;6;sprzedaz_europa;2005;MISSING_BOX;;1;387.61;428.04;0.271;0.4036;278.5;0.0868;1.0;0.225;87.94;nie
+35;7957-1;Sith Nightspeeder;SET;testowy_z_wadami;143.31;173.34;8;sprzedaz_europa;2011;BOX_DAMAGED;sw0316 Savage Opress / sw0317 Anakin Skywalker - Large Eyes,;2;173.34;140.28;0.2095;0.0211;60.89;0.5751;0.92;0.3827;27.57;nie
+36;sw0175;Princess Leia;MINIFIG;testowy_bez_wad;51.26;38.3;27;sprzedaz_europa;2007;;;0;38.3;33.87;0.2529;0.3393;35.5;0.3075;1.0;0.0;3.39;nie
+37;7675-1;AT-TE Walker;SET;testowy_z_wadami;845.72;863.79;5;sprzedaz_europa;2008;BOX_WORN;;1;863.79;1193.9;0.0214;0.4117;776.78;0.0815;0.97;0.0;458.88;nie
+38;sw0585;Stormtrooper;MINIFIG;testowy_bez_wad;2.2;20.65;297;sprzedaz_europa;2014;;;0;20.65;18.27;8.3882;7.3045;19.15;7.7045;1.0;0.0;1.83;nie
+39;sw0494;Mandalorian Super Commando;MINIFIG;testowy_z_wadami;28.73;44.82;60;sprzedaz_europa;2013;WORN_PRINT;;1;44.82;33.69;0.5601;0.1726;35.32;0.2294;0.85;0.0;3.96;nie
+40;sw0161a;C-3PO;MINIFIG;testowy_bez_wad;8.18;12.53;184;sprzedaz_europa;2005;;;0;12.53;11.08;0.5314;0.3545;11.61;0.4193;1.0;0.0;1.11;nie
+41;sw0515;General Grievous;MINIFIG;testowy_z_wadami;92.36;123.18;191;sprzedaz_europa;2014;WORN_PRINT;;1;123.18;92.6;0.3337;0.0026;97.07;0.051;0.85;0.0;10.89;nie
+42;75309-1;Republic Gunship;SET;testowy_bez_wad;1399.55;1198.17;10;sprzedaz_europa;2021;;;0;1198.17;1707.29;0.1439;0.2199;1110.81;0.2063;1.0;0.0;80.49;nie
+43;sw0479;Mace Windu;MINIFIG;testowy_z_wadami;34.5;36.3;48;sprzedaz_europa;2013;WORN_PRINT;;1;36.3;27.29;0.0522;0.209;28.61;0.1707;0.85;0.0;3.21;nie
+44;sw1096;Ahsoka Tano;MINIFIG;testowy_z_wadami;19.71;22.97;148;sprzedaz_europa;2020;WORN_PRINT;;1;22.97;17.27;0.1653;0.1238;18.1;0.0817;0.85;0.0;2.03;nie
+45;sw0495;Mandalorian Super Commando;MINIFIG;kalibracyjny;49.28;49.43;29;sprzedaz_europa;;;;0;49.43;43.72;0.003;0.1128;45.82;0.0702;1.0;0.0;4.37;nie
+46;sw0451;Han Solo;MINIFIG;kalibracyjny;14.78;15.19;70;sprzedaz_europa;;;;0;15.19;13.44;0.028;0.0907;14.09;0.0467;1.0;0.0;1.34;nie
+47;sw1414;Plo Koon;MINIFIG;kalibracyjny;19.76;26.51;33;sprzedaz_europa;;;;0;26.51;23.45;0.3417;0.1867;24.58;0.2439;1.0;0.0;2.34;nie
+48;sw0524;BARC Trooper;MINIFIG;kalibracyjny;59.36;73.72;142;sprzedaz_europa;;;;0;73.72;65.2;0.2419;0.0984;68.35;0.1514;1.0;0.0;6.52;nie
+49;sw0622;The Inquisitor;MINIFIG;kalibracyjny;81.14;106.62;37;sprzedaz_europa;;;;0;106.62;94.3;0.314;0.1622;98.84;0.2181;1.0;0.0;9.43;nie
+50;sw0119;R7-D4;MINIFIG;kalibracyjny;19.76;20.43;128;sprzedaz_europa;;;;0;20.43;18.07;0.034;0.0855;18.94;0.0415;1.0;0.0;1.81;nie
+51;sw1296;Princess Leia;MINIFIG;kalibracyjny;12.85;16.33;49;sprzedaz_europa;;;;0;16.33;14.44;0.2708;0.1237;15.14;0.1782;1.0;0.0;1.44;nie
+52;sw0623;Imperial Officer;MINIFIG;testowy_z_wadami;39.51;39.59;65;sprzedaz_europa;2015;WORN_PRINT;;1;39.59;29.76;0.0021;0.2468;31.2;0.2103;0.85;0.0;3.5;nie
+53;sw1298;Ewok;MINIFIG;kalibracyjny;12.67;17.29;62;sprzedaz_europa;;;;0;17.29;15.29;0.3646;0.2068;16.03;0.2652;1.0;0.0;1.53;nie
+54;sw0611;Bespin Guard;MINIFIG;kalibracyjny;24.86;26.82;26;sprzedaz_europa;;;;0;26.82;23.72;0.0786;0.0459;24.86;0.0;1.0;0.0;2.37;nie
+55;sw0532;Chewbacca;MINIFIG;kalibracyjny;10.38;12.46;517;sprzedaz_europa;;;;0;12.46;11.02;0.2;0.0617;11.55;0.1127;1.0;0.0;1.1;nie
+56;7656-1;General Grievous Starfighter;SET;kalibracyjny;247.19;153.01;11;sprzedaz_europa;;;;0;153.01;218.03;0.381;0.118;141.86;0.4261;1.0;0.0;21.8;nie
+57;sw0309;Shaak Ti;MINIFIG;kalibracyjny;191.27;161.44;75;sprzedaz_europa;;;;0;161.44;142.78;0.156;0.2535;149.67;0.2175;1.0;0.0;14.28;nie
+58;sw0196;Commander Cody;MINIFIG;kalibracyjny;191.27;165.91;55;sprzedaz_europa;;;;0;165.91;146.73;0.1326;0.2329;153.81;0.1958;1.0;0.0;14.67;nie
+59;sw0480;Coleman Trebor;MINIFIG;kalibracyjny;80.52;155.59;70;sprzedaz_europa;;;;0;155.59;137.61;0.9323;0.709;144.25;0.7915;1.0;0.0;13.76;nie
+60;sw0380;Clone Commander Gree;MINIFIG;kalibracyjny;30.18;41.87;198;sprzedaz_europa;;;;0;41.87;37.03;0.3872;0.227;38.81;0.286;1.0;0.0;3.7;nie
+61;sw0187;Rebel Fleet Trooper/Rebel Scout Trooper;MINIFIG;kalibracyjny;5.19;9.3;260;sprzedaz_europa;;;;0;9.3;8.22;0.7914;0.5838;8.62;0.6609;1.0;0.0;0.82;nie
+62;sw1216;Taun We;MINIFIG;kalibracyjny;10.38;22.39;96;sprzedaz_europa;;;;0;22.39;19.81;1.1574;0.9085;20.76;1.0;1.0;0.0;1.98;nie
+63;sw0380;Clone Commander Gree;MINIFIG;kalibracyjny;40.26;41.87;198;sprzedaz_europa;;;;0;41.87;37.03;0.0399;0.0802;38.81;0.036;1.0;0.0;3.7;nie
+64;sw0299;Bomb Squad Trooper;MINIFIG;kalibracyjny;20.15;20.82;440;sprzedaz_europa;;;;0;20.82;18.41;0.033;0.0864;19.3;0.0422;1.0;0.0;1.84;nie
+65;sw0298;Clone Trooper Clone Wars;MINIFIG;kalibracyjny;20.15;29.0;258;sprzedaz_europa;;;;0;29.0;25.65;0.4393;0.273;26.89;0.3345;1.0;0.0;2.56;nie
+66;sw0297;ARF Trooper;MINIFIG;kalibracyjny;25.17;30.0;212;sprzedaz_europa;;;;0;30.0;26.53;0.1919;0.054;27.81;0.1049;1.0;0.0;2.65;nie
+67;sw0378;ARF Trooper;MINIFIG;kalibracyjny;35.24;35.23;274;sprzedaz_europa;;;;0;35.23;31.16;0.0003;0.1158;32.66;0.0732;1.0;0.0;3.12;nie
+68;sw0201;Clone Trooper Clone Wars;MINIFIG;kalibracyjny;25.17;26.06;298;sprzedaz_europa;;;;0;26.06;23.05;0.0353;0.0842;24.16;0.0401;1.0;0.0;2.3;nie
+69;7748-1;Corporate Alliance Tank Droid;SET;testowy_z_wadami;224.4;152.04;18;sprzedaz_europa;2009;BOX_DAMAGED;;1;152.04;199.31;0.3225;0.1118;129.68;0.4221;0.92;0.0;84.01;nie
+70;sw0380;Clone Commander Gree;MINIFIG;kalibracyjny;51.0;41.87;198;sprzedaz_europa;;;;0;41.87;37.03;0.1791;0.2739;38.81;0.239;1.0;0.0;3.7;nie
+71;7669-1;Anakin's Jedi Starfighter;SET;testowy_z_wadami;193.6;95.29;14;sprzedaz_europa;2008;BOX_DAMAGED;;1;95.29;124.92;0.5078;0.3548;81.27;0.5802;0.92;0.0;27.81;nie
+72;6205-1;V-wing Fighter;SET;testowy_z_wadami;102.34;75.74;12;sprzedaz_europa;2006;MISSING_BOX;;1;75.74;83.64;0.2599;0.1827;54.42;0.4682;1.0;0.225;23.98;nie
+73;sw0223;Clone Commander;MINIFIG;kalibracyjny;81.88;54.09;87;sprzedaz_europa;;;;0;54.09;47.84;0.3394;0.4157;50.14;0.3876;1.0;0.0;4.78;nie
+74;8091-1;Republic Swamp Speeder;SET;testowy_z_wadami;163.68;137.74;7;sprzedaz_swiat;2010;BOX_WORN;;1;137.74;190.38;0.1585;0.1631;123.86;0.2433;0.97;0.0;108.5;nie
+75;sw0018;Luke Skywalker;MINIFIG;testowy_z_wadami;20.37;21.99;75;sprzedaz_europa;1999;STAINS;;1;21.99;17.5;0.0794;0.1409;18.35;0.0992;0.9;0.0;1.94;nie
+76;sw0223;Clone Commander;MINIFIG;kalibracyjny;81.44;54.09;87;sprzedaz_europa;;;;0;54.09;47.84;0.3359;0.4126;50.14;0.3843;1.0;0.0;4.78;nie
+77;sw0442;Clone Trooper;MINIFIG;kalibracyjny;20.37;23.41;257;sprzedaz_europa;;;;0;23.41;20.7;0.1492;0.0162;21.7;0.0653;1.0;0.0;2.07;nie
+78;7869-1;Battle for Geonosis;SET;testowy_z_wadami;702.81;619.3;8;sprzedaz_swiat;2011;YELLOWED_PARTS_SETS, BOX_DAMAGED;;2;619.3;568.29;0.1188;0.1914;379.77;0.4596;0.644;0.0;379.77;nie
+79;sw0223;Clone Commander;MINIFIG;kalibracyjny;66.09;54.09;87;sprzedaz_europa;;;;0;54.09;47.84;0.1816;0.2761;50.14;0.2413;1.0;0.0;4.78;nie
+80;sw0223;Clone Commander;MINIFIG;kalibracyjny;81.36;54.09;87;sprzedaz_europa;;;;0;54.09;47.84;0.3352;0.412;50.14;0.3837;1.0;0.0;4.78;nie
+81;sw0223;Clone Commander;MINIFIG;kalibracyjny;71.76;54.09;87;sprzedaz_europa;;;;0;54.09;47.84;0.2463;0.3333;50.14;0.3013;1.0;0.0;4.78;nie
+82;sw0130;Clone Trooper Episode 3;MINIFIG;kalibracyjny;10.34;54.45;64;sprzedaz_europa;;;;0;54.45;48.15;4.2656;3.6567;50.48;3.882;1.0;0.0;4.82;nie
+83;sw0457;TIE Bomber Pilot;MINIFIG;kalibracyjny;11.48;16.84;38;sprzedaz_europa;;;;0;16.84;14.9;0.4673;0.2979;15.62;0.3606;1.0;0.0;1.49;nie
+84;sw0298;Clone Trooper Clone Wars;MINIFIG;kalibracyjny;25.65;29.0;258;sprzedaz_europa;;;;0;29.0;25.65;0.1307;0.0;26.89;0.0483;1.0;0.0;2.56;nie
+85;sw0166;Shadow Trooper;MINIFIG;kalibracyjny;25.65;18.09;1;oferty;;;;0;18.09;16.0;0.2948;0.3762;16.77;0.3462;1.0;0.0;1.6;nie
+86;8014-1;Clone Walker Battle Pack;SET;testowy_z_wadami;165.09;153.67;23;sprzedaz_europa;2009;MANUAL_WORN;;1;153.67;214.59;0.0692;0.2998;139.61;0.1543;0.98;0.0;130.64;nie
+87;8014-1;Clone Walker Battle Pack;SET;kalibracyjny;189.68;153.67;23;sprzedaz_europa;;;;0;153.67;218.96;0.1899;0.1544;142.46;0.2489;1.0;0.0;21.9;nie
+88;8016-1;Hyena Droid Bomber;SET;testowy_z_wadami;174.33;179.53;11;sprzedaz_europa;2009;MISSING_BOX;;1;179.53;227.59;0.0298;0.3055;138.21;0.2072;1.0;0.1103;35.84;nie
+89;sw0308;Saesee Tiin;MINIFIG;kalibracyjny;20.5;43.58;124;sprzedaz_europa;;;;0;43.58;38.54;1.1259;0.88;40.4;0.9707;1.0;0.0;3.85;nie
