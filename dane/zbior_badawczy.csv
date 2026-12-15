@@ -1,0 +1,89 @@
+wiersz_arkusza;lp;data_sprzedazy;typ;numer_bl;nazwa;cena_sprzedazy_pln;zbior;kanal;kody_wad;brakujace_minifigurki
+2;1;2026-12-10;MINIFIG;sw0907;Luke Skywalker;19.71;testowy_z_wadami;Vinted;STAINS, MISSING_ACCESSORY;
+3;2;2026-11-25;MINIFIG;sw0202;Commander Fox;432.26;testowy_z_wadami;OLX;WORN_PRINT;
+4;3;2026-11-01;SET;7869-1;Battle for Geonosis;150.96;testowy_z_wadami;Vinted;MANUAL_WORN, MISSING_BOX;Luminara|Rex
+5;4;2026-11-01;SET;7669-1;Anakin's Jedi Starfighter;120.78;testowy_z_wadami;OLX;MISSING_BOX;Anakin
+6;5;2026-10-21;SET;7657-1;AT-ST;121.84;testowy_z_wadami;OLX;BOX_DAMAGED, PARTS_SCRATCHED;
+7;6;2026-09-14;SET;7930-1;Bounty Hunter Assault Gunship;254.98;testowy_z_wadami;OLX;BOX_DAMAGED;Sugi|Embo|Aurra
+8;7;2026-08-18;SET;7256-1;Jedi Starfighter and Vulture Droid;153.08;testowy_z_wadami;OLX;PARTS_SCRATCHED, MISSING_BOX;Anakin
+9;8;2026-08-04;SET;8014-1;Clone Walker Battle Pack;183.70;testowy_z_wadami;Vinted;BOX_DAMAGED, MISSING_ACCESSORY;
+10;9;2026-08-03;SET;8085-1;Freeco Speeder;86.77;testowy_z_wadami;OLX;BOX_DAMAGED;ALL
+11;10;2026-07-24;SET;8096-1;Emperor Palpatine's Shuttle;183.35;testowy_z_wadami;Vinted;BOX_WORN, YELLOWED_PARTS_SETS;ALL
+12;11;2026-07-24;SET;4504-1;Millennium Falcon;457.29;testowy_z_wadami;Vinted;MISSING_BOX;ALL_EXCEPT:Han Solo|Stormtrooper
+13;12;2026-07-21;SET;7931-1;T-6 Jedi Shuttle;182.91;testowy_z_wadami;Vinted;YELLOWED_PARTS_SETS, BOX_WORN;ALL
+14;13;2026-07-21;SET;8018-1;Armored Assault Tank;355.70;testowy_z_wadami;Vinted;BOX_DAMAGED, YELLOWED_PARTS_SETS;
+15;14;2026-07-17;SET;7749-1;Echo Base;98.43;testowy_z_wadami;Vinted;BOX_DAMAGED;ALL_EXCEPT:Snowtrooper
+16;15;2026-07-16;SET;8018-1;Armored Assault Tank;132.00;testowy_z_wadami;Vinted;MISSING_BOX, MISSING_MANUAL;Yoda
+17;16;2026-07-15;SET;8018-1;Armored Assault Tank;307.65;testowy_z_wadami;Vinted;BOX_DAMAGED, PARTS_SCRATCHED;
+18;17;2026-07-14;SET;7670-1;Hailfire Droid & Spider Droid;172.61;testowy_z_wadami;Vinted;MANUAL_WORN;
+19;18;2026-07-14;SET;7670-1;Hailfire Droid & Spider Droid;203.06;testowy_z_wadami;Vinted;BOX_DAMAGED;
+20;19;2026-07-07;SET;8129-1;AT-AT Walker;435.82;testowy_z_wadami;Vinted;BOX_WORN;ALL
+21;20;2026-07-07;MINIFIG;sw0380;Clone Commander Gree;35.90;testowy_z_wadami;Vinted;WORN_PRINT;
+22;21;2026-07-02;SET;7656-1;General Grievous Starfighter;92.36;testowy_z_wadami;Vinted;BOX_DAMAGED, MANUAL_WORN, PARTS_SCRATCHED;Grievous
+23;22;2026-07-02;SET;7959-1;Geonosian Starfighter;92.27;testowy_z_wadami;Vinted;BOX_DAMAGED, MISSING_MANUAL;ALL
+24;23;2026-06-06;SET;8039-1;Venator-Class Republic Attack Cruiser;1347.72;testowy_z_wadami;Facebook (spotkanie);BOX_WORN;
+25;24;2026-06-06;SET;7675-1;AT-TE Walker;1140.39;testowy_z_wadami;Facebook (spotkanie);BOX_WORN;Rotta
+26;25;2026-12-10;MINIFIG;sw0546;TC-4 Protocol Droid;59.18;testowy_bez_wad;Vinted;;
+27;26;2026-12-10;MINIFIG;sw0539;Han Solo;11.84;testowy_bez_wad;Vinted;;
+28;27;2026-12-06;MINIFIG;sw0302;Gungan Soldier;12.32;testowy_bez_wad;Vinted;;
+29;28;2026-12-06;MINIFIG;sw1249;Darth Vader;25.70;testowy_bez_wad;Vinted;;
+30;29;2026-11-04;MINIFIG;sw0316;Savage Opress;60.41;testowy_bez_wad;Vinted;;
+31;30;2026-11-02;MINIFIG;sw0247;Admiral Ackbar;35.20;testowy_bez_wad;Vinted;;
+32;31;2026-10-12;MINIFIG;sw0233;Clone Jet Trooper;35.11;testowy_bez_wad;Vinted;;
+33;32;2026-09-29;MINIFIG;sw0221;Clone Gunner;30.18;testowy_bez_wad;Vinted;;
+34;33;2026-09-02;SET;7259-1;ARC-170 Fighter;304.96;testowy_z_wadami;Vinted;MISSING_BOX;
+35;34;2026-08-08;SET;7957-1;Sith Nightspeeder;143.31;testowy_z_wadami;Vinted;BOX_DAMAGED;Anakin|Savage
+36;35;2026-07-15;MINIFIG;sw0175;Princess Leia;51.26;testowy_bez_wad;Vinted;;
+37;36;2026-07-14;SET;7675-1;AT-TE Walker;845.72;testowy_z_wadami;Vinted;BOX_WORN;
+38;37;2026-07-11;MINIFIG;sw0585;Stormtrooper;2.20;testowy_bez_wad;Vinted;;
+39;38;2026-07-05;MINIFIG;sw0494;Mandalorian Super Commando;28.73;testowy_z_wadami;Vinted;WORN_PRINT;
+40;39;2026-07-05;MINIFIG;sw0161a;C-3PO;8.18;testowy_bez_wad;Vinted;;
+41;40;2026-07-02;MINIFIG;sw0515;General Grievous;92.36;testowy_z_wadami;Vinted;WORN_PRINT;
+42;41;2026-06-10;SET;75309-1;Republic Gunship;1399.55;testowy_bez_wad;Facebook (spotkanie);;
+43;42;2026-12-10;MINIFIG;sw0479;Mace Windu;34.50;testowy_z_wadami;Vinted;WORN_PRINT;
+44;43;2026-12-10;MINIFIG;sw1096;Ahsoka Tano;19.71;testowy_z_wadami;Vinted;WORN_PRINT;
+45;44;2026-12-10;MINIFIG;sw0495;Mandalorian Super Commando;49.28;kalibracyjny;Vinted;;
+46;45;2026-12-10;MINIFIG;sw0451;Han Solo;14.78;kalibracyjny;Vinted;;
+47;46;2026-12-09;MINIFIG;sw1414;Plo Koon;19.76;kalibracyjny;Vinted;;
+48;47;2026-12-09;MINIFIG;sw0524;BARC Trooper;59.36;kalibracyjny;Vinted;;
+49;48;2026-12-09;MINIFIG;sw0622;The Inquisitor;81.14;kalibracyjny;Vinted;;
+50;49;2026-12-08;MINIFIG;sw0119;R7-D4;19.76;kalibracyjny;Vinted;;
+51;50;2026-12-08;MINIFIG;sw1296;Princess Leia;12.85;kalibracyjny;Vinted;;
+52;51;2026-12-08;MINIFIG;sw0623;Imperial Officer;39.51;testowy_z_wadami;Vinted;WORN_PRINT;
+53;52;2026-12-07;MINIFIG;sw1298;Ewok;12.67;kalibracyjny;Vinted;;
+54;53;2026-12-07;MINIFIG;sw0611;Bespin Guard;24.86;kalibracyjny;Vinted;;
+55;54;2026-12-06;MINIFIG;sw0532;Chewbacca;10.38;kalibracyjny;Vinted;;
+56;55;2026-12-05;SET;7656-1;General Grievous Starfighter;247.19;kalibracyjny;Vinted;;
+57;56;2026-11-04;MINIFIG;sw0309;Shaak Ti;191.27;kalibracyjny;Vinted;;
+58;57;2026-11-04;MINIFIG;sw0196;Commander Cody;191.27;kalibracyjny;Vinted;;
+59;58;2026-11-04;MINIFIG;sw0480;Coleman Trebor;80.52;kalibracyjny;Vinted;;
+60;59;2026-11-04;MINIFIG;sw0380;Clone Commander Gree;30.18;kalibracyjny;Vinted;;
+61;60;2026-09-29;MINIFIG;sw0187;Rebel Fleet Trooper/Rebel Scout Trooper;5.19;kalibracyjny;Vinted;;
+62;61;2026-09-29;MINIFIG;sw1216;Taun We;10.38;kalibracyjny;Vinted;;
+63;62;2026-09-29;MINIFIG;sw0380;Clone Commander Gree;40.26;kalibracyjny;Vinted;;
+64;63;2026-09-29;MINIFIG;sw0299;Bomb Squad Trooper;20.15;kalibracyjny;Vinted;;
+65;64;2026-09-29;MINIFIG;sw0298;Clone Trooper Clone Wars;20.15;kalibracyjny;Vinted;;
+66;65;2026-09-29;MINIFIG;sw0297;ARF Trooper;25.17;kalibracyjny;Vinted;;
+67;66;2026-09-29;MINIFIG;sw0378;ARF Trooper;35.24;kalibracyjny;Vinted;;
+68;67;2026-09-29;MINIFIG;sw0201;Clone Trooper Clone Wars;25.17;kalibracyjny;Vinted;;
+69;68;2026-09-13;SET;7748-1;Corporate Alliance Tank Droid;224.40;testowy_z_wadami;Vinted;BOX_DAMAGED;
+70;69;2026-09-08;MINIFIG;sw0380;Clone Commander Gree;51.00;kalibracyjny;Vinted;;
+71;70;2026-09-01;SET;7669-1;Anakin's Jedi Starfighter;193.60;testowy_z_wadami;OLX;BOX_DAMAGED;
+72;71;2026-08-15;SET;6205-1;V-wing Fighter;102.34;testowy_z_wadami;Vinted;MISSING_BOX;
+73;72;2026-08-08;MINIFIG;sw0223;Clone Commander;81.88;kalibracyjny;Vinted;;
+74;73;2026-08-05;SET;8091-1;Republic Swamp Speeder;163.68;testowy_z_wadami;Vinted;BOX_WORN;
+75;74;2026-08-02;MINIFIG;sw0018;Luke Skywalker;20.37;testowy_z_wadami;Vinted;STAINS;
+76;75;2026-08-02;MINIFIG;sw0223;Clone Commander;81.44;kalibracyjny;Vinted;;
+77;76;2026-07-26;MINIFIG;sw0442;Clone Trooper;20.37;kalibracyjny;Vinted;;
+78;77;2026-07-25;SET;7869-1;Battle for Geonosis;702.81;testowy_z_wadami;Vinted;YELLOWED_PARTS_SETS, BOX_DAMAGED;
+79;78;2026-07-20;MINIFIG;sw0223;Clone Commander;66.09;kalibracyjny;Vinted;;
+80;79;2026-07-20;MINIFIG;sw0223;Clone Commander;81.36;kalibracyjny;Vinted;;
+81;80;2026-07-17;MINIFIG;sw0223;Clone Commander;71.76;kalibracyjny;Vinted;;
+82;81;2026-07-16;MINIFIG;sw0130;Clone Trooper Episode 3;10.34;kalibracyjny;Vinted;;
+83;82;2026-07-16;MINIFIG;sw0457;TIE Bomber Pilot;11.48;kalibracyjny;Vinted;;
+84;83;2026-07-16;MINIFIG;sw0298;Clone Trooper Clone Wars;25.65;kalibracyjny;Vinted;;
+85;84;2026-07-16;MINIFIG;sw0166;Shadow Trooper;25.65;kalibracyjny;Vinted;;
+86;85;2026-07-02;SET;8014-1;Clone Walker Battle Pack;165.09;testowy_z_wadami;Vinted;MANUAL_WORN;
+87;86;2026-07-02;SET;8014-1;Clone Walker Battle Pack;189.68;kalibracyjny;Vinted;;
+88;87;2026-06-17;SET;8016-1;Hyena Droid Bomber;174.33;testowy_z_wadami;Vinted;MISSING_BOX;
+89;88;2026-06-16;MINIFIG;sw0308;Saesee Tiin;20.50;kalibracyjny;Vinted;;
