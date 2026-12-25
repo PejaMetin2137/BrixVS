@@ -17,7 +17,7 @@ PLIK_CACHE = os.path.join("dane", "cache_bricklink.json")
 PLIK_WYNIKI = os.path.join("dane", "wyniki_wyceny.csv")
 PLIK_PODSUMOWANIE = os.path.join("dane", "podsumowanie_ewaluacji.csv")
 PLIK_WILCOXON = os.path.join("dane", "test_wilcoxona.csv")
-PLIK_WADY = "damage_table.csv"
+PLIK_WADY = os.path.join("dane", "damage_table_badanie.csv")
 PLIK_KARY = "kary_wiekowe.csv"
 
 PROG_PRZEDMIOT = 5
