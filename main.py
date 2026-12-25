@@ -1,6 +1,8 @@
-from typing import List
+import os
+from typing import List, Literal
 
 from fastapi import Depends, FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 
 import models
@@ -14,7 +16,15 @@ Base.metadata.create_all(bind=engine)
 app = FastAPI(
     title="LEGO Star Wars Pricing API",
     description="API do wyceny przedmiotow LEGO Star Wars na podstawie ich stanu i ewentualnych wad.",
-    version="1.2.0",
+    version="1.3.0",
+)
+
+# Dostep z frontendu (Vite: http://localhost:5173)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=os.getenv("FRONTEND_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(","),
+    allow_methods=["GET", "POST"],
+    allow_headers=["*"],
 )
 
 
@@ -57,6 +67,36 @@ def evaluate(request: schemas.EvaluateRequest, db: Session = Depends(get_db)):
         )
     except ValueError as e:
         raise HTTPException(status_code=422, detail=str(e))
+
+
+# Katalog BrickLink: nazwa, rok, cena rynkowa i minifigurki zestawu
+@app.get("/catalog/{typ}/{numer}", response_model=schemas.PrzedmiotKatalog)
+def catalog_item(typ: Literal["SET", "MINIFIG"], numer: str):
+    from bricklink_client import BrickLinkError
+    from katalog import opis_przedmiotu
+
+    try:
+        return opis_przedmiotu(typ, numer)
+    except LookupError as e:
+        raise HTTPException(status_code=404, detail=str(e))
+    except BrickLinkError as e:
+        raise HTTPException(status_code=502, detail=f"BrickLink: {e}")
+
+
+# Wycena po numerze BrickLink - ceny pobierane automatycznie
+@app.post("/evaluate/auto", response_model=schemas.EvaluateAutoResponse)
+def evaluate_auto(request: schemas.EvaluateAutoRequest, db: Session = Depends(get_db)):
+    from bricklink_client import BrickLinkError
+    from katalog import wycen_przedmiot
+
+    try:
+        return wycen_przedmiot(db, request.typ, request.numer, request.kody_wad, request.brakujace_minifigurki)
+    except LookupError as e:
+        raise HTTPException(status_code=404, detail=str(e))
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
+    except BrickLinkError as e:
+        raise HTTPException(status_code=502, detail=f"BrickLink: {e}")
 
 
 # Porownanie wyceny recznej z wycena algorytmu

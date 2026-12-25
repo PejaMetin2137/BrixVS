@@ -91,3 +91,47 @@ class ComparisonRow(BaseModel):
     wycena_reczna: float
     wycena_algorytmu: float
     roznica: float
+
+
+# Katalog BrickLink i wycena automatyczna (frontend)
+class CenaRynkowa(BaseModel):
+    mediana: Optional[float] = None
+    liczba_transakcji: int
+    zrodlo: str
+    q1: Optional[float] = None
+    q3: Optional[float] = None
+
+
+class MinifigurkaZestawu(BaseModel):
+    numer: str
+    nazwa: str
+    ilosc: int
+    cena: Optional[float] = None
+
+
+class PrzedmiotKatalog(BaseModel):
+    typ: Literal["SET", "MINIFIG"]
+    numer: str
+    nazwa: str
+    rok_wydania: Optional[int] = None
+    obrazek_url: Optional[str] = None
+    cena: CenaRynkowa
+    minifigurki: List[MinifigurkaZestawu] = []
+
+
+class EvaluateAutoRequest(BaseModel):
+    typ: Literal["SET", "MINIFIG"]
+    numer: str = Field(..., min_length=2, max_length=30, description="Numer katalogowy BrickLink, np. 7869-1 albo sw0202")
+    kody_wad: List[str] = Field(default_factory=list)
+    brakujace_minifigurki: List[str] = Field(default_factory=list, description="Numery brakujacych minifigurek zestawu")
+
+
+class PrzedzialWyceny(BaseModel):
+    od: float
+    do: float
+
+
+class EvaluateAutoResponse(BaseModel):
+    przedmiot: PrzedmiotKatalog
+    wycena: EvaluateResponse
+    przedzial: Optional[PrzedzialWyceny] = None

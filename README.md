@@ -25,6 +25,8 @@ W = max(P_ref · Π(1 − k_i) · (1 − b), W_min)
 | `test_pricing.py` | Testy jednostkowe modelu wyceny. |
 | `csv_utils.py` | Czyszczenie danych z CSV (kwoty, procenty, kody wad). |
 | `data_import.py` | Skrypt ETL: import `damage_table.csv`, `kary_wiekowe.csv` i `PoF.csv` do bazy (aktualizuje istniejące rekordy, można uruchamiać wielokrotnie). |
+| `katalog.py` | Dane dla frontendu: nazwa, rok, cena rynkowa (Europa → świat → oferty, próg 5 transakcji), minifigurki zestawu i wycena po numerze BrickLink. Cache w Redis z TTL (domyślnie 24 h). |
+| `frontend/` | Aplikacja React + Vite + TypeScript (wycena, słownik wad, opis metody) w stylu nitrobrix.pl. |
 | `bricklink_client.py` | Klient BrickLink API (OAuth 1.0) – ceny z Price Guide, mediana z pojedynczych transakcji po odrzuceniu wartości odstających. |
 | `pobierz_liste_zestawow.py` | Analiza kar, krok 1: lista zestawów Star Wars 1999–2026 z Rebrickable i losowa próba z każdego roku. |
 | `analiza_pudelek.py` | Analiza kar, krok 2: ceny zestawu, pudełka i instrukcji z BrickLink, udział pudełka i instrukcji w cenie zestawu, mediany roczne, wykres. |
@@ -84,7 +86,24 @@ Dokumentacja API: http://127.0.0.1:8000/docs
 | GET | `/items` | Lista przedmiotów z `PoF.csv`. |
 | GET | `/items/{kod_przedmiotu}` | Jeden przedmiot. |
 | POST | `/evaluate` | Wycena przedmiotu (cena bazowa, kody wad, rok wydania, ceny braków, ceny minifigurek, korekta bazowa). |
+| GET | `/catalog/{typ}/{numer}` | Przedmiot z katalogu BrickLink (`SET` albo `MINIFIG`): nazwa, rok, mediana cen z liczbą transakcji i kwartylami, minifigurki zestawu z cenami. |
+| POST | `/evaluate/auto` | Wycena po numerze BrickLink – ceny przedmiotu, pudełka, instrukcji i minifigurek pobierane automatycznie; zwraca rozbicie wyceny i przedział (Q1–Q3). |
 | GET | `/evaluate/compare` | Porównanie wyceny ręcznej z wyceną algorytmu dla przedmiotów z bazy. |
+
+## Frontend (React + Vite)
+Wymaga Node.js 20+ (`node -v`). W osobnym oknie terminala, przy uruchomionym backendzie:
+```bash
+cd ~/BrixVS/frontend
+npm install        # tylko za pierwszym razem
+npm run dev
+```
+Aplikacja: http://localhost:5173. Adres backendu można zmienić w `frontend/.env` (`VITE_API_URL`, wzór w `.env.example`).
+
+Bez dostępu do BrickLink API (np. na prezentacji) można uruchomić backend na danych z badania:
+```bash
+BL_CACHE_SEED=dane/cache_bricklink.json uvicorn main:app --reload
+```
+Wtedy działają przedmioty ze zbioru badawczego (ceny z 15.12.2026).
 
 ## Testy
 ```bash
